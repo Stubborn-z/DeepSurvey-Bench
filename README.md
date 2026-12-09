@@ -35,7 +35,7 @@ Existing benchmarks for automated scientific survey generation primarily rely on
 2. **Multi-Dimensional Academic Value Evaluation Framework**: A unified **3-dimension, 7-metric** rubric evaluated via a reproducible **Multi-LLM-as-a-Judge** ensemble (`GPT-5.2`, `Gemini-3-Pro-Preview`, and `Claude-4-Sonnet` with `temperature=0`), achieving strong alignment with human experts (**Cohen's $\kappa > 0.80$**) and enabling fine-grained diagnostic survey refinement.
 
 <div align="center">
-  <img src="assets/1.png" width="90%" alt="Comparison between existing benchmarks and DeepSurvey-Bench"/>
+  <img src="assets/2.png" width="90%" alt="Comparison between existing benchmarks and DeepSurvey-Bench"/>
   <p><em>Figure 1: Comparison between existing survey generation benchmarks and DeepSurvey-Bench.</em></p>
 </div>
 
