@@ -46,7 +46,7 @@ Existing benchmarks for automated scientific survey generation primarily rely on
 DeepSurvey-Bench is constructed via a three-stage pipeline: **Initial Survey Collection** (1,125 candidates from arXiv & Semantic Scholar, Jan 2022 – Jun 2026) → **LLM Verification & Full-Text Parsing** (446 surveys with enriched metadata) → **Expert Human Annotation** (178 retained surveys with average academic value score $\ge 4.0$).
 
 <div align="center">
-  <img src="assets/fig2_pipeline.png" width="92%" alt="Dataset construction pipeline"/>
+  <img src="assets/3.png" width="92%" alt="Dataset construction pipeline"/>
   <p><em>Figure 2: Three-stage dataset construction pipeline of DeepSurvey-Bench.</em></p>
 </div>
 
