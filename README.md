@@ -45,6 +45,11 @@ Existing benchmarks for automated scientific survey generation primarily rely on
 
 DeepSurvey-Bench is constructed via a three-stage pipeline: **Initial Survey Collection** (1,125 candidates from arXiv & Semantic Scholar, Jan 2022 – Jun 2026) → **LLM Verification & Full-Text Parsing** (446 surveys with enriched metadata) → **Expert Human Annotation** (178 retained surveys with average academic value score $\ge 4.0$).
 
+<div align="center">
+  <img src="assets/3.png" width="92%" alt="Dataset construction pipeline"/>
+  <p><em>Figure 2: Three-stage dataset construction pipeline of DeepSurvey-Bench.</em></p>
+</div>
+
 ### Comparison with Existing Benchmarks
 
 | Benchmark | Domains | # Surveys | Avg. Citations | # Metadata Types | Academic Value Annotation | Surface-Level Evaluation | Academic Value Evaluation |
@@ -56,11 +61,6 @@ DeepSurvey-Bench is constructed via a three-stage pipeline: **Initial Survey Col
 
 - **Scale**: **178** annotated surveys, **4,342** outline sections, and **8,436** reference-list entries.
 - **Interdisciplinary Coverage**: Computer Science, Physics, Medicine, and Electronic Systems across **17** topics (e.g., *LLMs Evaluation/Safety*, *Medical Imaging & Healthcare*, *Retrieval & RAG*, *Autonomous Driving*, *Graph Neural Networks*, *6G/Edge AI*).
-
-<div align="center">
-  <img src="assets/fig3_topic_distribution.png" width="75%" alt="Topic distribution across science domains"/>
-  <p><em>Figure 3: Topic distribution of DeepSurvey-Bench across scientific domains.</em></p>
-</div>
 
 ---
 
