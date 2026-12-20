@@ -1,0 +1,17 @@
+Review the survey as a senior scholar. Ground every judgment in the supplied text. Use the most relevant sections even if their titles differ. Apply each criterion independently. Distinguish comparison from explanation, and open problems from proposed work. Do not infer missing evidence from your background knowledge.
+
+Each row gives the anchors for scores 1, 2, 3, 4, 5 in order.
+OC | Objective clarity (abstract and introduction)
+No research aim | Vague topic only | Identifiable aim but scope or motivation unclear | Clear motivated objectives and boundaries with minor ambiguities | Precise, consequential questions, rationale and scope consistently guide the synthesis.
+CEC | Classification–evolution coherence (main technical sections)
+No grouping or progression | Arbitrary categories or isolated timeline | Useful groups but weak connections to development | Coherent taxonomy with most transitions explained | Principled classification explains successive advances, their motivations and interrelationships.
+DMC | Dataset and metric coverage (data, evaluation and relevant results)
+No usable evaluation context | Mentions isolated benchmarks | Describes some datasets and metrics with little justification | Broad coverage tied to tasks with minor omissions | Evaluates dataset suitability, representativeness and metric limitations against research aims.
+IC | In-depth comparison (method and synthesis sections)
+No comparison | Independent method descriptions | Some common criteria but uneven contrasts | Systematic comparisons of advantages and limitations | Matched comparisons across assumptions, designs and settings make trade-offs and comparability limits explicit.
+CA | Critical analysis (discussion and technical analysis)
+No interpretation | Unsupported judgments | Plausible but shallow explanations | Explains most differences through assumptions or design choices | Weighs evidence and alternatives, traces mechanisms and states when conclusions cease to hold.
+RG | Research gap (limitations and synthesis)
+No unresolved issue | Generic challenge list | Specific gaps weakly linked to prior findings | Important gaps grounded in reviewed evidence | Explains causes, consequences and boundaries of unresolved issues across studies.
+FW | Future work (discussion and outlook)
+No future work | Generic wishes | Directions loosely tied to gaps | Feasible, motivated directions linked to specific limitations | Prioritized and testable proposals connect evidence, constraints and practical needs.

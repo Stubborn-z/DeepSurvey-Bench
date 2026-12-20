@@ -1,1 +1,18 @@
-
+# Use available IDs explicitly. Historical model names are listed in README.
+judges:
+  - {provider: openai, model_env: OPENAI_MODEL, temperature: 0}
+  - {provider: google, model_env: GEMINI_MODEL, temperature: 0}
+  - {provider: anthropic, model_env: ANTHROPIC_MODEL, temperature: 0}
+runtime:
+  max_concurrency: 5
+  max_retries: 3
+  timeout: 180
+  resume_from_checkpoint: true
+  max_output_tokens: 4096
+prompts: ../prompts
+surface:
+  embedding: sentence-transformers/all-MiniLM-L6-v2
+  nli: google/t5_xxl_true_nli_mixture
+  device: cpu
+  max_nli_tokens: 2048
+  missing_evidence: error

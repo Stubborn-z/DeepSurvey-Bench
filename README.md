@@ -3,15 +3,13 @@
 # DeepSurvey-Bench: Evaluating Academic Value of Automatically Generated Scientific Surveys
 
 [![Paper](https://img.shields.io/badge/AAAI%202027-Paper-b31b1b.svg)](#citation)
-[![arXiv](https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b.svg)](#)
-[![Dataset](https://img.shields.io/badge/🤗%20Dataset-DeepSurvey--Bench-yellow.svg)](#dataset)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Data format](https://img.shields.io/badge/Data-Schema%20%26%20examples-16856b.svg)](data/README.md)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 
 **Guo-Biao Zhang¹**, **Xian-Ling Mao¹\***, **Ding-Yuan Liu¹**, **Da-Yi Wu¹**, **Tian Lan¹**, **Yi-Fan Lu¹**, **Huihui Li²**, **Heyan Huang¹**
 
-¹ School of Computer Science and Technology, Beijing Institute of Technology  
-² School of Computer Science, Guangdong Polytechnic Normal University  
+¹ School of Computer Science and Technology, Beijing Institute of Technology<br>
+² School of Computer Science, Guangdong Polytechnic Normal University
 
 [Overview](#overview) • [Dataset](#dataset) • [Evaluation Criteria](#evaluation-criteria) • [Benchmark Results](#benchmark-results) • [Repository Structure](#repository-structure) • [Quick Start](#quick-start) • [Citation](#citation)
 
@@ -22,17 +20,17 @@
 ## 🔥 News
 
 - **[2026.12]** 🎉 *DeepSurvey-Bench* has been accepted to **AAAI 2027**!
-- **[2026.12]** 🚀 Released the benchmark dataset, evaluation rubrics, and Multi-LLM-as-a-Judge codebase.
+- **[2026.12]** 🚀 Added the reference implementation, scoring rubrics and synthetic examples. The 178-survey corpus and original human ratings are not bundled.
 
 ---
 
-## 📖 Overview
+## Overview
 
 Existing benchmarks for automated scientific survey generation primarily rely on limited selection heuristics (e.g., citation count or structural coherence) and surface-level evaluation metrics (e.g., ROUGE, BLEU, coverage, and reference relevance). As a result, they fail to reliably measure the deeper **academic value** of generated surveys.
 
 **DeepSurvey-Bench** addresses these limitations through two core pillars:
 1. **Academic-Value Annotated Benchmark Dataset**: 178 high-quality human-written surveys spanning 4 primary disciplines and 17 research topics, curated via automated filtering and expert human annotation (**Krippendorff's $\alpha = 0.84$**).
-2. **Multi-Dimensional Academic Value Evaluation Framework**: A unified **3-dimension, 7-metric** rubric evaluated via a reproducible **Multi-LLM-as-a-Judge** ensemble (`GPT-5.2`, `Gemini-3-Pro-Preview`, and `Claude-4-Sonnet` with `temperature=0`), achieving strong alignment with human experts (**Cohen's $\kappa > 0.80$**) and enabling fine-grained diagnostic survey refinement.
+2. **Multi-Dimensional Academic Value Evaluation Framework**: A unified **3-dimension, 7-metric** rubric evaluated via a **Multi-LLM-as-a-Judge** ensemble (`GPT-5.2`, `Gemini-3-Pro-Preview`, and `Claude-4-Sonnet` with `temperature=0`), achieving strong alignment with human experts (**Cohen's $\kappa > 0.80$**) and enabling fine-grained diagnostic survey refinement.
 
 <div align="center">
   <img src="assets/2.png" width="90%" alt="Comparison between existing benchmarks and DeepSurvey-Bench"/>
@@ -41,9 +39,9 @@ Existing benchmarks for automated scientific survey generation primarily rely on
 
 ---
 
-## 📊 Dataset
+## Dataset
 
-DeepSurvey-Bench is constructed via a three-stage pipeline: **Initial Survey Collection** (1,125 candidates from arXiv & Semantic Scholar, Jan 2022 – Jun 2026) → **LLM Verification & Full-Text Parsing** (446 surveys with enriched metadata) → **Expert Human Annotation** (178 retained surveys with average academic value score $\ge 4.0$).
+DeepSurvey-Bench is constructed via a three-stage pipeline: **Initial Survey Collection** (1,125 candidates from arXiv & Semantic Scholar, Jan 2022 – Jun 2026) → **LLM Verification & Full-Text Parsing** (446 surveys with enriched metadata) → **Expert Human Annotation** (178 retained surveys after voting and expert adjudication).
 
 <div align="center">
   <img src="assets/3.png" width="92%" alt="Dataset construction pipeline"/>
@@ -64,7 +62,7 @@ DeepSurvey-Bench is constructed via a three-stage pipeline: **Initial Survey Col
 
 ---
 
-## 🧭 Evaluation Criteria
+## Evaluation Criteria
 
 DeepSurvey-Bench evaluates both **Surface-Level Quality** and **Academic Value**:
 
@@ -88,7 +86,9 @@ DeepSurvey-Bench evaluates both **Surface-Level Quality** and **Academic Value**
 
 ---
 
-## 🏆 Benchmark Results
+## Benchmark Results
+
+These are the results reported in the AAAI paper. The bundled examples are for testing the software only.
 
 ### Academic Value Evaluation (Dimension Averages, 1–5 Scale)
 
@@ -109,199 +109,85 @@ Evaluated via the **Multi-LLM-as-a-Judge** ensemble (`GPT-5.2`, `Gemini-3-Pro-Pr
 
 ### Key Validation Findings
 
-- **Strong Human–LLM Alignment**: Average Cohen's $\kappa$ exceeds **0.80** across LLM–LLM, Human–Human, and Human–LLM evaluator pairs over all 7 academic value metrics.
+- **Strong Human–LLM Alignment**: Mean Cohen’s $\kappa$ across the seven academic metrics exceeds **0.80** in each evaluator group.
 - **Beyond Surface-Level Metrics**: Surface-level quality exhibits only weak correlation with academic value ($r < 0.40, \rho < 0.40$), confirming that existing metrics miss substantive scholarly depth.
 - **High Evidence Integrity**: Manual auditing of 40 high-scoring surveys confirms **94%** factual correctness, **91%** claim–evidence alignment, and **93%** citation reliability.
-- **Actionable Refinement**: Diagnostic feedback from DeepSurvey-Bench consistently improves low-scoring surveys across all 7 academic value metrics (e.g., `OC`: 3.00 → 3.65, `IC`: 3.10 → 3.80, `CA`: 2.95 → 3.70).
+- **Actionable Refinement**: Diagnostic feedback from DeepSurvey-Bench consistently improves low-scoring surveys across all 7 academic value metrics (e.g., `OC`: 3.00 → 3.65, `IC`: 3.10 → 3.80, `CA`: 3.10 → 3.70).
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
-```text
-DeepSurvey-Bench/
-├── assets/                       # Paper figures for README documentation
-├── configs/                      # YAML configs for judges, metrics, and refinement
-│   ├── eval_config.yaml          # Multi-LLM judge models, temperature=0, concurrency
-│   └── refine_config.yaml        # Benchmark-guided refinement settings
-├── data/                         # Dataset schema, toy samples, and download scripts
-│   ├── examples/                 # Minimal runnable samples (ground_truth + generated)
-│   └── README.md                 # Schema specification for the 14 metadata fields
-├── prompts/                      # Versioned prompt templates & 1–5 scoring rubrics
-│   ├── filtering/                # Abstract survey-verification prompt
-│   ├── surface_quality/          # Content & outline quality judge prompts
-│   ├── academic_value/           # 7 academic value metric prompts & rubrics
-│   └── refinement/               # Benchmark-guided diagnostic refinement prompts
-├── src/
-│   └── deepsurvey_bench/
-│       ├── llm/                  # Unified async LLM client (OpenAI, Gemini, Anthropic)
-│       ├── dataset/              # Collection, parsing, deduplication & data loader
-│       ├── evaluators/
-│       │   ├── base.py           # Abstract BaseEvaluator with JSONL checkpointing
-│       │   ├── surface/          # ROUGE/BLEU, HSR, ALCE citation F1, LLM surface judges
-│       │   └── academic/         # Multi-LLM-as-a-judge ensemble for 7 academic metrics
-│       ├── refinement/           # Diagnostic feedback extraction & iterative refiner
-│       └── analysis/             # Krippendorff's alpha, Cohen's kappa, Kendall/Spearman
-├── scripts/                      # One-click CLI entrypoints
-│   ├── run_surface_eval.py
-│   ├── run_academic_eval.py
-│   ├── run_refinement.py
-│   └── compute_agreement.py
-├── .env.example                  # Template for API keys
-├── pyproject.toml                # Package metadata & dependencies
-└── README.md
-```
+| Resource | Purpose |
+| --- | --- |
+| [AutoSurvey](https://github.com/Stubborn-z/DeepSurvey-Bench/tree/main/AutoSurvey-main) · [SurveyX](https://github.com/Stubborn-z/DeepSurvey-Bench/tree/main/SurveyX-main) · [SurveyForge](https://github.com/Stubborn-z/DeepSurvey-Bench/tree/main/SurveyForge-main) | Existing baseline implementations with their own environments |
+| [EVAL](https://github.com/Stubborn-z/DeepSurvey-Bench/tree/main/EVAL) · [Import guide](data/README.md#import-existing-experiments) | Archived outputs for 20 topic folders and a converter for paired evaluation |
+| [Data guide](data/README.md) · [Examples](data/examples/) | Input schema, candidate collection, parsing, filtering and annotation |
+| [Evaluation settings](configs/eval_config.yaml) · [Refinement settings](configs/refine_config.yaml) | Model selection, concurrency, retries and iteration policy |
+| [Prompts](prompts/) | Five-point anchors, abstract screening and revision instructions |
+| [Evaluators](src/deepsurvey_bench/evaluators/) · [Model adapters](src/deepsurvey_bench/llm/) | Academic grades, surface metrics and JSONL checkpoints |
+| [Analysis](src/deepsurvey_bench/analysis/) · [Refinement](src/deepsurvey_bench/refinement/) | Agreement, correlations, audits, sampling and feedback-based revision |
+| [Protocol](docs/protocol.md) · [Tests](tests/) | Formulae, implementation choices, example commands and offline integration tests |
 
----
+## Quick Start
 
-## ⚡ Quick Start
+### 1. Install and run locally
 
-### 1. Environment & Installation
+Use Python 3.10 or newer in a fresh virtual environment. Run commands from the repository root. The first example computes actual ROUGE-L and BLEU on three small synthetic survey pairs. It needs no API keys or model downloads.
 
 ```bash
-git clone [https://github.com/Stubborn-z/DeepSurvey-Bench.git](https://github.com/Stubborn-z/DeepSurvey-Bench.git)
+git clone https://github.com/Stubborn-z/DeepSurvey-Bench.git
 cd DeepSurvey-Bench
-
-conda create -n deepsurvey python=3.10 -y
-conda activate deepsurvey
-pip install -e .
+python -m pip install -e .
+deepsurvey lexical --pred_dir data/examples/generated_surveys --ref_dir data/examples/ground_truth --output_path outputs/lexical.jsonl
+python -m unittest discover -s tests -v
 ```
 
-### 2. Configure API Keys & Judge Settings
+The offline integration tests simulate provider responses and local neural models. They check the pipeline without producing research results. Run `deepsurvey --help` for the command list.
 
-Copy the environment template and set the API keys for the Multi-LLM judge ensemble:
+**Try an archived survey.** Run these commands to evaluate AutoSurvey on the first topic in this repository. See the [import guide](data/README.md#import-existing-experiments) for the nine variants and preprocessing limits.
 
 ```bash
-cp .env.example .env
+deepsurvey import-eval --input EVAL/t1 --variant a --output_dir outputs/t1-a
+deepsurvey lexical --pred_dir outputs/t1-a/predictions.jsonl --ref_dir outputs/t1-a/gold.jsonl --output_path outputs/t1-a/scores.jsonl
 ```
 
-```env
-OPENAI_API_KEY=your_openai_api_key
-GEMINI_API_KEY=your_gemini_api_key
-ANTHROPIC_API_KEY=your_anthropic_api_key
-```
+### 2. Configure judges
 
-Adjust judge models, concurrency, and deterministic decoding (`temperature: 0.0`) in `configs/eval_config.yaml`:
+Copy [.env.example](.env.example) to `.env` and set each provider key and model ID. Select models available to your accounts. The original [Gemini preview](https://ai.google.dev/gemini-api/docs/deprecations) and [Claude Sonnet 4](https://platform.claude.com/docs/en/about-claude/model-deprecations) have been retired on their respective public APIs. No replacement is selected automatically. The [evaluation config](configs/eval_config.yaml) allows a smaller panel for development. Report any changes when comparing scores.
 
-```yaml
-judges:
-  - provider: openai
-    model: gpt-5.2
-    temperature: 0.0
-  - provider: google
-    model: gemini-3-pro-preview
-    temperature: 0.0
-  - provider: anthropic
-    model: claude-4-sonnet
-    temperature: 0.0
+**Cost and data sharing.** Live commands send survey text to the configured providers and may incur charges. Never commit your local environment file. Check your account limits before running a large collection.
 
-runtime:
-  max_concurrency: 5
-  max_retries: 3
-  resume_from_checkpoint: true
-```
+### 3. Evaluate generated surveys
 
-### 3. Prepare Dataset & Input Format
-
-You can test the pipeline immediately using the bundled toy samples in `data/examples/`, or download the full 178-survey dataset once hosted:
+Use the [input schema](data/README.md#survey-format). Each generated survey needs an ID, topic, outline, body and reference list. Supply source passages for citation evaluation. For the historical baseline comparisons, generate articles with the original baseline systems and evaluate one method, backbone and run at a time.
 
 ```bash
-# Option A: Verify bundled toy examples
-ls data/examples/
-
-# Option B: Download full DeepSurvey-Bench dataset (update repo ID once released)
-# huggingface-cli download Stubborn-z/DeepSurvey-Bench --local-dir data/full
+python scripts/run_academic_eval.py --config configs/eval_config.yaml --input_dir data/examples/generated_surveys --output_path outputs/academic.jsonl
+deepsurvey summarize --runs outputs/academic.jsonl --output_path outputs/academic_summary.json
 ```
 
-Each generated survey JSON file in `--input_dir` should follow this schema:
+Each line contains individual judges' grades and feedback, seven ensemble scores, three dimension means, the overall academic value and a configuration fingerprint. Rerunning the same command skips completed surveys. Use a fresh output path after changing the inputs or settings.
 
-```json
-{
-  "survey_id": "rag_llm_2025_001",
-  "topic": "Retrieval-Augmented Generation for Large Language Models",
-  "outline": ["1. Introduction", "2. Taxonomy of RAG", "3. Benchmarks and Metrics", "4. Open Challenges"],
-  "content": "Full markdown or plain-text survey body with in-text citations [1]...",
-  "references": [
-    {"id": "1", "title": "...", "authors": ["..."], "year": 2024}
-  ]
-}
-```
-
-### 4. Run Evaluation
-
-#### A. Academic Value Evaluation (Multi-LLM-as-a-Judge)
-
-Evaluates all 7 academic value metrics (`OC`, `CEC`, `DMC`, `IC`, `CA`, `RG`, `FW`) across the configured judge ensemble and saves per-survey checkpoints to JSONL:
+For full surface evaluation install the optional local models. Check the device and available memory before running the default XXL entailment model. First use downloads the models from Hugging Face. The lighter `lexical` command above remains available independently.
 
 ```bash
-python scripts/run_academic_eval.py \
-  --config configs/eval_config.yaml \
-  --input_dir data/examples/generated_surveys \
-  --output_path outputs/academic_scores.jsonl
+python -m pip install -e ".[models]"
+python scripts/run_surface_eval.py --config configs/eval_config.yaml --pred_dir data/examples/generated_surveys --ref_dir data/examples/ground_truth --output_path outputs/surface.jsonl
 ```
 
-#### B. Surface-Level Quality Evaluation
-
-Computes Content Quality (`ROUGE-L`, `BLEU`, LLM 4-dim), Outline Quality (`HSR`, LLM 3-dim), and Reference Quality (`CP`, `CR`, `F1`):
+### 4. Analyze and improve
 
 ```bash
-python scripts/run_surface_eval.py \
-  --config configs/eval_config.yaml \
-  --pred_dir data/examples/generated_surveys \
-  --ref_dir data/examples/ground_truth \
-  --output_path outputs/surface_scores.jsonl
+python scripts/compute_agreement.py --llm_scores outputs/academic.jsonl --human_scores data/examples/human_annotations.jsonl --surface_scores outputs/surface.jsonl --output_path outputs/agreement.json
+python scripts/run_refinement.py --config configs/refine_config.yaml --eval_results outputs/academic.jsonl --input_dir data/examples/generated_surveys --output_dir outputs/refined
 ```
 
-#### C. Inter-Evaluator Agreement & Correlation Analysis
-
-Computes Cohen's $\kappa$, Krippendorff's $\alpha$, and Kendall's $\tau$ / Spearman's $\rho$ between LLM judges, human annotations, or surface-level vs. academic-value scores:
-
-```bash
-python scripts/compute_agreement.py \
-  --llm_scores outputs/academic_scores.jsonl \
-  --human_scores data/examples/human_annotations.jsonl \
-  --surface_scores outputs/surface_scores.jsonl \
-  --output_path outputs/agreement_report.json
-```
-
-#### D. Benchmark-Guided Survey Refinement
-
-Uses diagnostic feedback from academic value evaluation to iteratively refine low-scoring surveys:
-
-```bash
-python scripts/run_refinement.py \
-  --config configs/refine_config.yaml \
-  --eval_results outputs/academic_scores.jsonl \
-  --input_dir data/examples/generated_surveys \
-  --output_dir outputs/refined_surveys
-```
-
-### 5. Example Evaluation Output
-
-Each line in `outputs/academic_scores.jsonl` stores the per-judge breakdown, ensemble averages, and diagnostic rationales:
-
-```json
-{
-  "survey_id": "rag_llm_2025_001",
-  "ensemble_scores": {
-    "OC": 3.67, "CEC": 3.83, "DMC": 3.50,
-    "IC": 3.67, "CA": 3.33,
-    "RG": 3.83, "FW": 4.00
-  },
-  "dimension_avg": {
-    "informational_value": 3.67,
-    "scholarly_communication_value": 3.50,
-    "research_guidance_value": 3.92
-  },
-  "diagnostic_feedback": {
-    "CA": "Lacks root-cause analysis explaining why modular RAG outperforms naive RAG on multi-hop benchmarks."
-  }
-}
-```
+The sample annotation file contains simulated ratings. Replace it with your independent evaluations for an actual study. Inspect `outputs/refined/history.jsonl` for revision attempts and `outputs/refined/surveys/` for the retained drafts. See the [protocol and reproduction guide](docs/protocol.md) for sampling, evidence audits, repeated runs and the limits of this implementation.
 
 ---
 
-## 📝 Citation
+## Citation
 
 If you find **DeepSurvey-Bench** useful for your research, please consider citing our paper:
 

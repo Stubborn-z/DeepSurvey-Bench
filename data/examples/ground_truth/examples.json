@@ -1,0 +1,71 @@
+[
+  {
+    "survey_id": "toy-retrieval",
+    "topic": "Evidence retrieval",
+    "synthetic": true,
+    "references": [
+      {
+        "id": "1",
+        "title": "Fictional example 1",
+        "evidence": "Lexical matching retrieves exact terms."
+      },
+      {
+        "id": "2",
+        "title": "Fictional example 2",
+        "evidence": "Dense retrieval can recover paraphrases."
+      }
+    ],
+    "outline": [
+      "1. Introduction",
+      "2. Methods",
+      "3. Evaluation"
+    ],
+    "content": "Lexical matching retrieves exact terms [1]. Dense retrieval can recover paraphrases [2]. Compare both using a shared query set and measure recall at ten."
+  },
+  {
+    "survey_id": "toy-ranking",
+    "topic": "Ranking costs",
+    "synthetic": true,
+    "references": [
+      {
+        "id": "1",
+        "title": "Fictional example 1",
+        "evidence": "A reranker scores candidates jointly."
+      },
+      {
+        "id": "2",
+        "title": "Fictional example 2",
+        "evidence": "A larger shortlist increases latency."
+      }
+    ],
+    "outline": [
+      "1. Introduction",
+      "2. Methods",
+      "3. Evaluation"
+    ],
+    "content": "A reranker scores candidates jointly [1]. A larger shortlist increases latency [2]. Report the gain in rank quality per millisecond at a fixed batch size."
+  },
+  {
+    "survey_id": "toy-evaluation",
+    "topic": "Evaluating generated answers",
+    "synthetic": true,
+    "references": [
+      {
+        "id": "1",
+        "title": "Fictional example 1",
+        "evidence": "Human review detects unsupported claims."
+      },
+      {
+        "id": "2",
+        "title": "Fictional example 2",
+        "evidence": "Lexical overlap measures shared wording."
+      }
+    ],
+    "outline": [
+      "1. Introduction",
+      "2. Methods",
+      "3. Evaluation"
+    ],
+    "content": "Human review detects unsupported claims [1]. Lexical overlap measures shared wording [2]. Measure the disagreement rate on paraphrases before replacing review."
+  }
+]

@@ -1,0 +1,8 @@
+Assess the article (Coverage, Structure, Relevance, LF) and the outline (Guidance, Hierarchy, Logic). For outline criteria judge only the topic and outline. Use the following ordered 1 to 5 anchors.
+Coverage: No substantive coverage | Very narrow | Main themes with notable omissions | Broad, mostly balanced | Thorough treatment of all central aspects in scope.
+Structure: Disordered text | Frequent jumps | Recognizable sections with gaps | Clear organization with occasional weak transitions | Integrated sections with well-signposted, coherent progression.
+Relevance: Off topic | Mostly tangential | Several distracting parts | Mostly focused | Every part contributes directly to the stated topic.
+LF (language fluency): Unreadable | Frequent serious errors | Understandable but awkward | Fluent with minor flaws | Precise, natural and consistent scientific prose.
+Guidance: No plan | Vague headings | Some usable directions | Specific headings guide most content | Clear, complementary writing goals for each section.
+Hierarchy: No levels | Confusing nesting | Partial grouping | Mostly appropriate levels | Consistent general-to-specific structure without misplaced subtopics.
+Logic: Arbitrary order | Abrupt jumps | Broadly plausible order with missing links | Sound progression with small gaps | Natural sequence connecting concepts, evidence and implications.

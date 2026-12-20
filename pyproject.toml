@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepsurvey-bench"
+version = "0.1.0"
+description = "Academic value and surface evaluation for scientific surveys"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.25,<1", "PyYAML>=6", "python-dotenv>=1", "numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+models = ["sentence-transformers>=3,<6", "transformers>=4.41,<6", "torch>=2.2", "sentencepiece>=0.2"]
+pdf = ["pypdf>=5"]
+[project.scripts]
+deepsurvey = "deepsurvey_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

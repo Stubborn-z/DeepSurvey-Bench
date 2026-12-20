@@ -1,1 +1,6 @@
-
+# The evaluator settings and rubrics come from this file.
+evaluation: eval_config.yaml
+writer: {provider: openai, model_env: OPENAI_MODEL, temperature: 0}
+max_rounds: 1
+target: 4.0
+max_output_tokens: 16384
